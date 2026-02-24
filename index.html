@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Leaderboard SKATA</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url("4.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Overlay biar teks kebaca */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: -1;
+}
+
+h1 {
+  padding: 30px;
+  font-size: 32px;
+  letter-spacing: 2px;
+}
+
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 25px;
+  margin-top: 80px;
+}
+
+.card {
+  background: rgba(30,30,30,0.9);
+  border-radius: 20px;
+  padding: 20px;
+  width: 170px;
+  opacity: 0;
+  transform: translateY(250px);
+  transition: 1s ease;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 50%;
+  border: 4px solid white;
+}
+
+.card h2 {
+  margin: 12px 0 5px;
+}
+
+.card p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+/* Rank styling */
+.rank1 {
+  width: 260px;
+  background: linear-gradient(135deg, gold, orange);
+  color: black;
+  transform: translateY(250px) scale(1.1);
+}
+
+.rank2 {
+  background: linear-gradient(135deg, silver, gray);
+  color: black;
+}
+
+.rank3 {
+  background: linear-gradient(135deg, #cd7f32, #8b4513);
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏆 LEADERBOARD SKATA</h1>
+
+<div class="podium" id="podium"></div>
+
+<script>
+
+// DATA PLAYER
+const players = [
+  { name: "Sakarbit", score: 86.218, img: "1.jpg" },
+  { name: "Keii", score: 66.557, img: "2.jpg" },
+  { name: "Adit", score: 57.001, img: "3.jpg" }
+];
+
+// AUTO SORT DARI TERTINGGI
+players.sort((a, b) => b.score - a.score);
+
+// AMBIL TOP 3
+const top3 = players.slice(0, 3);
+
+const podium = document.getElementById("podium");
+
+// Urutan tampil 2 - 1 - 3 biar rank 1 di tengah
+const order = [1, 0, 2];
+
+order.forEach((index, i) => {
+
+  const player = top3[index];
+
+  const card = document.createElement("div");
+  card.classList.add("card");
+
+  if (index === 0) card.classList.add("rank1");
+  if (index === 1) card.classList.add("rank2");
+  if (index === 2) card.classList.add("rank3");
+
+  card.innerHTML = `
+    <img src="${player.img}">
+    <h2>#${index + 1}</h2>
+    <p><strong>${player.name}</strong></p>
+    <p>Score: ${player.score}</p>
+  `;
+
+  podium.appendChild(card);
+
+  // Animasi naik satu per satu
+  setTimeout(() => {
+    card.classList.add("show");
+  }, 500 * i);
+
+});
+
+</script>
+
+</body>
+</html>
